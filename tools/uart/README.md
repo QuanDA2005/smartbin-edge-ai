@@ -1,6 +1,6 @@
 # Giả lập UART trên máy tính
 
-[Giao thức](../../docs/contracts/uart.md) · [Firmware](../../firmware/README.md)
+[Giao thức](../../docs/contracts/uart.md) · [Firmware](../../README.md#firmware)
 
 `smartbin_uart.py` chứa bộ mã hóa khung UART bằng Python và hai bộ giả lập. Phần mã hóa chỉ dùng thư viện chuẩn. Hai bộ giả lập cần `pyserial` và một bộ chuyển USB-UART 3,3 V nối chéo TX/RX, chung GND.
 

@@ -56,7 +56,7 @@ $py = ".\.venvs\smartbin\Scripts\python.exe"
 
 ### Thu ảnh bằng chính camera của trạm
 
-Nạp bản `capture` vào bo camera ([hướng dẫn](../../firmware/README.md#bo-camera-thu-ảnh-khay-bản-capture-trong-camera)), đọc địa chỉ của bo trong log, đặt một vật lên khay rồi chạy:
+Nạp bản `capture` vào bo camera ([PlatformIO](../../firmware/camera/platformio.ini)), đọc địa chỉ của bo trong log, đặt một vật lên khay rồi chạy:
 
 ~~~powershell
 $py = ".\.venvs\smartbin\Scripts\python.exe"

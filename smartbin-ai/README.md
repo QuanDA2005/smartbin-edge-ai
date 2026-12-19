@@ -37,4 +37,4 @@ $env:SMARTBIN_CHECKPOINT = (Resolve-Path "runs/baseline-v2-evalfix/best.pt").Pat
 & $py -m uvicorn smartbin.service:app_from_env --factory --host 127.0.0.1 --port 8000
 ~~~
 
-Gửi JPEG thô đến `POST /predict?eventId=evt-001` với `Content-Type: image/jpeg`. API trả `label`, `confidence`, `eventId` và `modelVersion`. [Hướng dẫn thử nghiệm export cho ESP32-S3](EDGE.md)
+Gửi JPEG thô đến `POST /predict?eventId=evt-001` với `Content-Type: image/jpeg`. API trả `label`, `confidence`, `eventId` và `modelVersion`. [Mô hình ESP32-S3](models/manifest.json)

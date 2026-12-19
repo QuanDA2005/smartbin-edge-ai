@@ -1,10 +1,6 @@
----
-status: draft (proposed with the first firmware implementation, awaiting the hardware/firmware and AI owners' review; answers the UART part of open question Q16 in `docs/architecture/station-design.md`)
----
-
 # UART contract: DevKit ↔ camera board
 
-The DevKit owns every Sort event and asks the camera board for a Label (`docs/adr/0002-two-boards-linked-by-uart.md`). This page fixes the bytes on the wire so that the two boards, the fake camera board of the build plan and the PC simulators can be built and tested apart. Terms are defined in `GLOSSARY.md`.
+The DevKit owns every Sort event and asks the camera board for a Label. This page fixes the bytes on the wire so that the two boards, the fake camera board of the build plan and the PC simulators can be built and tested apart.
 
 Reference implementations, kept identical by shared test frames:
 - C++ for both boards: `firmware/lib/smartbin_core/src/sb_frame.*`
@@ -13,7 +9,7 @@ Reference implementations, kept identical by shared test frames:
 ## Link
 
 - 115200 baud, 8 data bits, no parity, 1 stop bit, no flow control, 3.3 V on both sides.
-- Wiring is in `docs/hardware/wiring.md`: camera board GPIO21 (TX) → DevKit GPIO16 (RX2), camera board GPIO47 (RX) ← DevKit GPIO17 (TX2), common GND.
+- Camera board GPIO21 (TX) → DevKit GPIO16 (RX2), camera board GPIO47 (RX) ← DevKit GPIO17 (TX2), common GND.
 
 ## Frame
 
@@ -60,7 +56,7 @@ $PON,1,baseline-v2-evalfix@da0fa2148eac*4C
 ## Rules
 
 1. **One request at a time.** The DevKit sends `CLS` only when it is not waiting for an answer.
-2. **Timeout and retry (DevKit).** The DevKit waits 2000 ms after sending `CLS`. Without a matching `RES` it sends the same `CLS` again, with the same `eventId`, once. Without a matching `RES` after the second 2000 ms, the Sort outcome is Rejected with `no_label`. The 2 s timeout is not the inference target: the camera board is expected to answer within 1 s (`docs/hardware/build-plan.md`).
+2. **Timeout and retry (DevKit).** The DevKit waits 2000 ms after sending `CLS`. Without a matching `RES` it sends the same `CLS` again, with the same `eventId`, once. Without a matching `RES` after the second 2000 ms, the Sort outcome is Rejected with `no_label`. The 2 s timeout is not the inference target: the camera board is expected to answer within 1 s.
 3. **Errors.** An `ERR` for the current event ends that attempt at once. If the retry is still unused, the DevKit waits 200 ms and sends it.
 4. **Stale answers (DevKit).** The DevKit uses only a `RES` whose `eventId` equals the event it is waiting on, and only the first one. Anything else is dropped: frames for another `eventId`, frames that arrive while it is not waiting, and a second `RES` for the same event. An Item is therefore moved at most once per Sort event.
 5. **Same request, same answer (camera board).** The camera board remembers the last `eventId` it answered with `RES`, and that frame. A `CLS` with that `eventId` is answered with the stored frame, without a new photo. An `ERR` is not remembered, so a retry after an error takes a new photo.

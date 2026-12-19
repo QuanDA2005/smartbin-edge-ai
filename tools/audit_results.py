@@ -1,7 +1,7 @@
 """Cross-check the published SmartBin AI numbers against the files committed in the repo.
 
 Recomputes, from split.csv, predictions.csv, history.jsonl and the JSON reports, every
-figure quoted in smartbin-ai/README.md, data/README.md and docs/edge/README.md, and checks
+figure quoted in smartbin-ai/README.md, data/README.md and the project README, and checks
 the model digests. It does not run the model: the images are not in Git.
 
 Standard library only. From the repo root:  py -3.12 tools/audit_results.py
@@ -167,7 +167,7 @@ for size in ("224", "160"):
     check(f"ptq-{size}.json onnx_sha256 == manifest pre_simplification_sha256",
           ptq["onnx_sha256"] == manifest["variants"][size]["pre_simplification_sha256"])
 
-print("== 5. INT8 simulation (comparison-*.json, sources-*.csv vs handoff README)")
+print("== 5. INT8 simulation (comparison-*.json, sources-*.csv vs reported metrics)")
 claims = {
     "224": dict(acc=(97.61, 90.19), f1=(97.32, 88.38), recall_n=(95.38, 73.18), lost=298, recovered=28, n_to_r=(18, 119), packwise=66),
     "160": dict(acc=(96.48, 87.50), f1=(96.17, 84.66), recall_n=(96.27, 66.61)),
