@@ -31,6 +31,12 @@ jobs:
         include:
           - name: DevKit
             dir: firmware/devkit
+            args: -e devkit -e ready2
+          - name: Sensor diagnostics
+            dir: firmware/bench/sensors
+            args: ''
+          - name: LCD diagnostics
+            dir: firmware/bench/lcd
             args: ''
           - name: Camera board, stub, laptop relay and photo capture
             dir: firmware/camera
